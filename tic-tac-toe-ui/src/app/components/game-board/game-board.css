@@ -1,0 +1,120 @@
+.container {
+  max-width: 700px;
+  margin: auto;
+  text-align: center;
+  font-family: Arial, sans-serif;
+}
+
+h1 {
+  margin-bottom: 20px;
+}
+
+.mode-buttons button,
+.action-buttons button,
+.reset-score {
+  margin: 10px;
+  padding: 10px 20px;
+  font-size: 16px;
+  cursor: pointer;
+}
+
+.board {
+  margin-top: 20px;
+  display: inline-block;
+}
+
+.row {
+  display: flex;
+}
+
+.cell {
+  width: 100px;
+  height: 100px;
+  margin: 5px;
+  font-size: 36px;
+  font-weight: bold;
+  cursor: pointer;
+  border: 2px solid #333;
+  border-radius: 10px;
+  background-color: white;
+  transition: 0.2s;
+}
+
+.cell:hover {
+  background-color: #f0f0f0;
+}
+
+.winner {
+  background-color: gold;
+  color: black;
+}
+
+.scoreboard {
+  margin-top: 20px;
+}
+
+.scoreboard-row {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 15px;
+  margin: 20px 0;
+}
+
+.score-card {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+
+  padding: 10px 16px;
+
+  min-width: 120px;
+
+  border: 1px solid #ccc;
+  border-radius: 10px;
+
+  background-color: #f5f5f5;
+
+  font-size: 16px;
+  font-weight: 500;
+}
+
+.score-card span {
+  font-weight: bold;
+  font-size: 18px;
+}
+
+.winner-text {
+  color: green;
+  margin-top: 20px;
+}
+
+.draw-text {
+  color: orange;
+}
+
+.undo-note {
+  color: red;
+  margin-top: 10px;
+}
+
+.history {
+  margin-top: 30px;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+th {
+  background-color: #333;
+  color: white;
+}
+
+th,
+td {
+  border: 1px solid #ccc;
+  padding: 10px;
+}

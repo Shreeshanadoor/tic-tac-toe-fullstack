@@ -1,0 +1,142 @@
+<div class="container">
+
+  <h1>Tic Tac Toe</h1>
+
+  <div class="mode-buttons">
+    <button (click)="newGame(0)">
+      Two Player
+    </button>
+
+    <button (click)="newGame(1)">
+      Vs Computer
+    </button>
+  </div>
+
+  <div class="status-section">
+
+    <h3 *ngIf="game">
+
+      <span *ngIf="game.status === 0">
+        Status: In Progress
+      </span>
+
+      <span *ngIf="game.status === 1">
+        Status: Won
+      </span>
+
+      <span *ngIf="game.status === 2">
+        Status: Draw
+      </span>
+
+    </h3>
+
+    <h2 *ngIf="game">
+      Current Player: {{ game.currentPlayer }}
+    </h2>
+
+  </div>
+
+  <div class="scoreboard">
+
+    <h3>Scoreboard</h3>
+
+    <div class="scoreboard-row">
+
+        <div class="score-card">
+            X Wins
+            <span>{{scoreboard?.xWins}}</span>
+        </div>
+
+        <div class="score-card">
+            O Wins
+            <span>{{scoreboard?.oWins}}</span>
+        </div>
+
+        <div class="score-card">
+            Draws
+            <span>{{scoreboard?.draws}}</span>
+        </div>
+
+    </div>
+
+    <button class="reset-score"
+      (click)="resetScoreboard()">
+      Reset Scoreboard
+    </button>
+
+  </div>
+
+  <div class="board">
+
+    <div *ngFor="let r of [0,1,2]" class="row">
+
+      <button
+        *ngFor="let c of [0,1,2]"
+        class="cell"
+        [class.winner]="isWinningCell(r,c)"
+         [disabled]="game?.status !== 0"
+        (click)="move(r,c)">
+
+        {{ game?.board[r][c] }}
+
+      </button>
+
+    </div>
+
+  </div>
+
+  <div class="action-buttons">
+
+    <button
+      (click)="undo()"
+      [disabled]="game?.status !== 0">
+
+      Undo
+
+    </button>
+
+    <button (click)="reset()">
+      Reset Game
+    </button>
+
+  </div>
+
+  
+  <h2 *ngIf="game?.winner" class="winner-text">
+    Winner: Player {{ game.winner }}
+  </h2>
+
+  <h2 *ngIf="game?.status === 2" class="draw-text">
+    Draw Game
+  </h2>
+
+  <div class="history">
+
+    <h3>Move History</h3>
+
+    <table>
+
+      <tr>
+        <th>Move</th>
+        <th>Player</th>
+        <th>Position</th>
+      </tr>
+
+      <tr *ngFor="let move of game?.moveHistory">
+
+        <td>{{ move.moveNumber }}</td>
+
+        <td>{{ move.player }}</td>
+
+        <td>
+          Row {{ move.row + 1 }},
+          Column {{ move.column + 1 }}
+        </td>
+
+      </tr>
+
+    </table>
+
+  </div>
+
+</div>
